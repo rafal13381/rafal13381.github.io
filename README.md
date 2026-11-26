@@ -12,7 +12,7 @@ Czysty HTML, CSS i JavaScript — bez frameworków, bundlera i kroku budowania. 
 |---|---|
 | `index.html` | CV: o mnie, doświadczenie, edukacja, technologie, aktualny projekt |
 | `kliker.html` | Kliker — gra przeglądarkowa w JavaScript |
-| `autostrada.html` | Autostrada — otwarty świat 3D (three.js): 5 map, paliwo i stacje, monety, zlecenia, garaż z 5 autami, zapis postępu |
+| `autostrada.html` | Autostrada — otwarty świat 3D (three.js): 5 map z siecią dróg generowaną z ziarna (zakręty, ronda, mosty, droga szybkiego ruchu, serpentyna), 7 aut (w tym 2 do driftu), warsztat z tuningiem i lakiernią, wyścigi z rywalami, strefy driftu, szemrane zlecenia z pościgami policji, garaże, zapis postępu |
 | `style.html` | Style — trzy widoki przełączane adresem: `#katalog`, `#generator`, `#wizytowki` |
 | `prywatnosc.html` | Polityka prywatności i ustawienia zgody |
 | `style/podglad.html` | Pełny podgląd jednego stylu (`?s=<id>` lub `?g=<kod z generatora>`) |
@@ -39,7 +39,23 @@ Czysty HTML, CSS i JavaScript — bez frameworków, bundlera i kroku budowania. 
 │   ├── galeria.js             # galeria zrzutów na CV: przeciąganie 1:1, rzut pędu, sprężyna, opór na krańcach
 │   ├── script.js              # zegar na stronie głównej
 │   ├── script2.js             # logika gry Kliker
-│   ├── autostrada.js          # gra Autostrada: świat, fizyka auta, ruch uliczny, sklep, zapis
+│   ├── autostrada/            # gra Autostrada: zwykłe skrypty we wspólnym zasięgu, wczytywane w tej kolejności:
+│   │   ├── rdzen.js           #   dane aut, map i części, zapis v3 z migracją, animacje (Anim), renderer
+│   │   ├── drogi.js           #   graf dróg z ziarna, pasy i łączniki, zapytania przestrzenne, geometria jezdni
+│   │   ├── auta.js            #   modele aut z profilu bocznego, felgi, spojlery, neony, mapa otoczenia
+│   │   ├── swiat.js           #   kolizje, dzielnice, działki, budynki, stacje, warsztaty, garaże, strefy driftu
+│   │   ├── fizyka.js          #   model rowerowy z przyczepnością osi, stały krok 1/120 s, kolizje
+│   │   ├── ruch.js            #   kierowca po grafie i ruch uliczny
+│   │   ├── zlecenia.js        #   monety, kanistry, zlecenia legalne i szemrane, nawigacja
+│   │   ├── drift.js           #   punkty driftu, ślady opon, dym, wyzwania w strefach
+│   │   ├── wyscigi.js         #   trasy, bramki, rywale, wynik i rekordy
+│   │   ├── policja.js         #   poziom poszukiwania, pościg, blokady, ucieczka, złapanie
+│   │   ├── garaze.js          #   zakup, miejsca na auta, serwis, kryjówka, miejsce startu
+│   │   ├── warsztat.js        #   scena warsztatu, tuning, animacje montażu, lakiernia
+│   │   ├── hud.js             #   HUD, podpowiedzi, minimapa, kamera
+│   │   ├── ui.js              #   sterowanie i panele strony
+│   │   ├── petla.js           #   pętla gry i start
+│   │   └── cheaty.js          #   kody w konsoli przeglądarki (cheat.pomoc())
 │   ├── vendor/three.min.js    # three.js r160 (MIT) jako zwykły skrypt (window.THREE), bez CDN
 │   ├── script3.js             # strona Style: widoki, katalog, filtry, wyszukiwarka
 │   ├── tokens.js              # silnik stylów: kolory, kontrast WCAG, eksport CSS i .md
@@ -87,5 +103,17 @@ python3 style/generuj.py
 Po zmianie pliku `.css` lub `.js` podbij parametr wersji w odwołaniu (`?v=…`) na stronach, które go używają — inaczej przeglądarki mogą pokazać starą wersję z pamięci podręcznej.
 
 ## Prywatność
+
+### Autostrada: zapis postępu
+
+Postęp gry jest w `localStorage` pod kluczem `autostrada-postep` (wersja 3). Przy pierwszym wczytaniu nowej wersji zapis v2 jest migrowany: monety, auta, mapy i stan aut zostają, a pozycje na mapach są kasowane, bo mapy mają nowe drogi. Przed migracją surowa kopia trafia pod klucz `autostrada-postep-v2-kopia`. Żeby wrócić do starej wersji gry z poprzednim postępem, w konsoli przeglądarki wykonaj:
+
+```js
+localStorage.setItem("autostrada-postep", localStorage.getItem("autostrada-postep-v2-kopia"))
+```
+
+### Autostrada: kody
+
+W konsoli przeglądarki (F12 → Konsola) wpisz `cheat.pomoc()`, żeby zobaczyć listę: `cheat.kasa(n)`, `cheat.auto(id)`, `cheat.wszystko()`, `cheat.tuning()`, `cheat.naprawa()`, `cheat.niesmiertelnosc()`, `cheat.paliwo()`, `cheat.duch()`, `cheat.gwiazdki(n)`, `cheat.turbo(x)`, `cheat.teleport("stacja" | "warsztat" | "garaz")`. Przełączniki działają do przeładowania strony, a monety, auta i tuning trafiają do zapisu.
 
 Strona nie używa ciasteczek, analityki ani reklam. W `localStorage` zapisuje tylko ustawienia (motyw, zgodę, wybór w generatorze) i postęp w grze Autostrada. Kroje pisma są hostowane razem ze stroną (`fonts/`), więc strona nie łączy się z Google Fonts. Szczegóły w [`prywatnosc.html`](https://rafal13381.github.io/prywatnosc.html).

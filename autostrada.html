@@ -4,12 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autostrada · rafal13381</title>
-    <meta name="description" content="Autostrada — otwarty świat 3D w przeglądarce: jeździj po mieście, zbieraj monety, tankuj, wykonuj zlecenia i kupuj lepsze auta.">
+    <meta name="description" content="Autostrada — otwarty świat 3D w przeglądarce: kręte drogi i ronda, tuning w warsztacie, wyścigi, drift, garaże, szemrane zlecenia i pościgi policji.">
     <script src="js/consent.js?v=20261011f"></script>
-    <link rel="stylesheet" href="css/style.css?v=20261103e">
+    <link rel="stylesheet" href="css/style.css?v=20261125b">
     <script src="js/theme.js?v=20261103c"></script>
     <script src="js/vendor/three.min.js?v=r160" defer></script>
-    <script src="js/autostrada.js?v=20261023c" defer></script>
+    <script src="js/autostrada/rdzen.js?v=20261125b" defer></script>
+    <script src="js/autostrada/drogi.js?v=20261125b" defer></script>
+    <script src="js/autostrada/auta.js?v=20261125b" defer></script>
+    <script src="js/autostrada/swiat.js?v=20261125b" defer></script>
+    <script src="js/autostrada/fizyka.js?v=20261125b" defer></script>
+    <script src="js/autostrada/ruch.js?v=20261125b" defer></script>
+    <script src="js/autostrada/zlecenia.js?v=20261125b" defer></script>
+    <script src="js/autostrada/drift.js?v=20261125b" defer></script>
+    <script src="js/autostrada/wyscigi.js?v=20261125b" defer></script>
+    <script src="js/autostrada/policja.js?v=20261125b" defer></script>
+    <script src="js/autostrada/garaze.js?v=20261125b" defer></script>
+    <script src="js/autostrada/warsztat.js?v=20261125b" defer></script>
+    <script src="js/autostrada/hud.js?v=20261125b" defer></script>
+    <script src="js/autostrada/ui.js?v=20261125b" defer></script>
+    <script src="js/autostrada/petla.js?v=20261125b" defer></script>
+    <script src="js/autostrada/cheaty.js?v=20261125b" defer></script>
 </head>
 <body>
     <header class="site-nav">
@@ -30,7 +45,7 @@
         <section class="grid">
             <article class="panel span-8 drive-panel">
                 <div class="road-wrap" id="roadWrap">
-                    <canvas id="road" role="img" aria-label="Plansza gry: otwarty świat 3D z ulicami, ruchem ulicznym i stacjami paliw"></canvas>
+                    <canvas id="road" role="img" aria-label="Plansza gry: otwarty świat 3D z drogami, ruchem ulicznym, warsztatami, wyścigami i policją"></canvas>
 
                     <div class="hud" aria-hidden="true">
                         <div class="hud-chip hud-coins">
@@ -43,17 +58,55 @@
                             <div class="hud-bar"><span class="hud-bar-label">Uszkodzenia</span><span class="hud-track"><i id="hDmgBar" class="is-dmg"></i></span></div>
                         </div>
                     </div>
+                    <div class="hud-top" aria-hidden="true">
+                        <div class="hud-wanted" id="hWanted" hidden>
+                            <span class="hud-stars"><i></i><i></i><i></i><i></i><i></i></span>
+                            <span class="hud-wanted-note" id="hWantedNote"></span>
+                        </div>
+                        <div class="hud-race" id="hRace" hidden><b id="hRacePos">1/4</b><span id="hRaceInfo"></span></div>
+                        <div class="hud-drift" id="hDrift" hidden><b id="hDriftPts">0</b><span class="hud-drift-mult" id="hDriftMult"></span><span class="hud-drift-note" id="hDriftNote"></span><span class="hud-drift-chal" id="hDriftChal"></span></div>
+                        <div class="hud-bust" id="hBust" hidden><span>Zatrzymanie</span><span class="hud-track"><i id="hBustBar"></i></span></div>
+                    </div>
+                    <div class="hud-big" id="hBig" hidden aria-live="polite"></div>
                     <div class="hud-task" id="hTask" hidden></div>
                     <canvas class="minimap" id="mini" aria-hidden="true"></canvas>
                     <div class="hud-prompt" id="prompt" hidden></div>
                     <div class="hud-msg" id="msg" role="status" aria-live="polite"></div>
 
+                    <section class="ws" id="ws" hidden aria-label="Warsztat">
+                        <div class="ws-head">
+                            <div><h2>Warsztat</h2><p id="wsCar"></p></div>
+                            <span class="hud-chip"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle class="coin-face" cx="12" cy="12" r="9"/><circle class="coin-edge" cx="12" cy="12" r="6" fill="none" stroke-width="1.6"/></svg><b id="wsCoins">0</b></span>
+                        </div>
+                        <div class="ws-tabs" role="tablist">
+                            <button type="button" role="tab" data-tab="perf" aria-selected="true">Osiągi</button>
+                            <button type="button" role="tab" data-tab="look" aria-selected="false">Wygląd</button>
+                            <button type="button" role="tab" data-tab="paint" aria-selected="false">Lakier</button>
+                        </div>
+                        <div class="ws-list" id="wsList"></div>
+                        <div class="ws-stats" id="wsStats"></div>
+                        <div class="ws-foot">
+                            <button class="btn btn-secondary btn-sm" id="wsSkip" type="button" hidden>Pomiń animację</button>
+                            <button class="btn btn-primary btn-sm" id="wsExit" type="button">Wyjedź z warsztatu</button>
+                        </div>
+                    </section>
+
+                    <section class="sheet" id="sheet" hidden aria-labelledby="sheetTitle">
+                        <div class="sheet-card">
+                            <h2 id="sheetTitle">Garaż</h2>
+                            <p id="sheetSub"></p>
+                            <div class="rows shop" id="sheetBody"></div>
+                            <button class="btn btn-primary btn-sm" id="sheetClose" type="button">Wyjedź z garażu</button>
+                        </div>
+                    </section>
+
                     <div class="road-overlay" id="overlay">
                         <div class="road-card">
                             <h1 id="ovTitle">Autostrada</h1>
-                            <p id="ovText">Jeździj po mieście i okolicy, zbieraj monety, wykonuj zlecenia i tankuj na stacjach. Postęp zapisuje się w tej przeglądarce.</p>
+                            <p id="ovText">Jeździj po krętych drogach, tuninguj auto w warsztacie, ścigaj się, driftuj i bierz zlecenia — także te mniej legalne. Postęp zapisuje się w tej przeglądarce.</p>
+                            <label class="start-pick" id="startPick" hidden>Start <select id="startSel"></select></label>
                             <button class="btn btn-primary btn-lg" id="startBtn" type="button">Ruszaj</button>
-                            <ul class="road-keys"><li><kbd>W</kbd><kbd>S</kbd> gaz / hamulec</li><li><kbd>A</kbd><kbd>D</kbd> skręt</li><li><kbd>Spacja</kbd> ręczny</li><li><kbd>E</kbd> akcja</li><li><kbd>P</kbd> pauza</li></ul>
+                            <ul class="road-keys"><li><kbd>W</kbd><kbd>S</kbd> gaz / hamulec</li><li><kbd>A</kbd><kbd>D</kbd> skręt</li><li><kbd>Spacja</kbd> ręczny</li><li><kbd>E</kbd> akcja</li><li><kbd>R</kbd> na drogę</li><li><kbd>P</kbd> pauza</li></ul>
                         </div>
                     </div>
                 </div>
@@ -62,6 +115,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
                     </button>
                     <button class="drive-btn drive-wide" type="button" data-ctrl="brake">Hamuj</button>
+                    <button class="drive-btn drive-hand" type="button" data-ctrl="hand">Ręczny</button>
                     <button class="drive-btn drive-wide" type="button" data-ctrl="gas">Gaz</button>
                     <button class="drive-btn" type="button" data-ctrl="right" aria-label="Skręć w prawo">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
@@ -86,18 +140,19 @@
 
                 <article class="panel">
                     <div class="card-head"><h2>Zlecenie</h2><span class="label" id="jobLabel">kurier</span></div>
-                    <p class="job-text" id="jobText">Odbierz zlecenie i dowieź paczkę na czas. Cel pokaże złota kolumna, strzałka nad autem i minimapa.</p>
+                    <p class="job-text" id="jobText">Odbierz zlecenie i dowieź paczkę na czas. Cel pokaże kolumna, strzałka nad autem i minimapa.</p>
+                    <div class="job-offers" id="jobOffers"></div>
                     <div class="card-links">
-                        <button class="btn btn-primary btn-sm" id="jobBtn" type="button">Weź zlecenie</button>
+                        <button class="btn btn-secondary btn-sm" id="jobBtn" type="button" hidden>Anuluj zlecenie</button>
                     </div>
                 </article>
 
             </aside>
         </section>
 
-        <section class="grid drive-more" aria-label="Garaż, mapy i zasady">
+        <section class="grid drive-more" aria-label="Auta, mapy, garaże, wyścigi i zasady">
                 <article class="panel span-4">
-                    <div class="card-head"><h2>Garaż</h2><span class="label">auta</span></div>
+                    <div class="card-head"><h2>Salon aut</h2><span class="label" id="carSlots">miejsca</span></div>
                     <div class="rows shop" id="garage"></div>
                 </article>
 
@@ -107,13 +162,27 @@
                 </article>
 
                 <article class="panel span-4">
+                    <div class="card-head"><h2>Garaże</h2><span class="label">na tej mapie</span></div>
+                    <p class="job-text" id="garagesInfo"></p>
+                    <div class="rows shop" id="garages"></div>
+                </article>
+
+                <article class="panel span-6">
+                    <div class="card-head"><h2>Wyścigi i drift</h2><span class="label">rekordy</span></div>
+                    <div class="rows shop" id="races"></div>
+                </article>
+
+                <article class="panel span-6">
                     <div class="card-head"><h2>Jak grać</h2></div>
                     <ul class="bullets">
-                        <li><b>W</b>/<b>↑</b> gaz, <b>S</b>/<b>↓</b> hamulec i wsteczny, <b>A</b>/<b>D</b> skręt, <b>spacja</b> hamulec ręczny do driftu. Na telefonie użyj przycisków pod planszą.</li>
-                        <li>Paliwo ubywa w czasie jazdy. Tankuj na stacjach (zielone znaczniki na minimapie) albo zbieraj czerwone kanistry.</li>
-                        <li>Monety leżą na ulicach. Więcej zarobisz na zleceniach kurierskich.</li>
-                        <li>Zderzenia zwiększają uszkodzenia; naprawisz je na stacji. <b>E</b> wykonuje akcję z podpowiedzi, <b>R</b> wraca na najbliższą ulicę, <b>C</b> zmienia kamerę.</li>
-                        <li>Monety, auta, mapy, bak i pozycja zapisują się w tej przeglądarce.</li>
+                        <li><b>W</b>/<b>↑</b> gaz, <b>S</b>/<b>↓</b> hamulec i wsteczny, <b>A</b>/<b>D</b> skręt, <b>spacja</b> hamulec ręczny. Na telefonie użyj przycisków pod planszą.</li>
+                        <li>Paliwo tankujesz na stacjach (zielone kółka na minimapie) albo z czerwonych kanistrów. Naprawa też jest na stacji.</li>
+                        <li><b>Warsztat</b> (pomarańczowy kwadrat): silnik, turbo, opony, zawieszenie, spojlery, felgi, neony i lakier. Zatrzymaj się na placu i naciśnij <b>E</b>.</li>
+                        <li><b>Wyścigi</b> startują przy flagach w szachownicę: przejeżdżaj przez bramki i pokonaj trzech rywali. <b>R</b> przerywa wyścig.</li>
+                        <li><b>Drift</b>: auta z napędem na tył (Ślizgacz, Kometa) albo opony driftowe. Punkty rosną z kątem, prędkością i czasem; uderzenie kasuje łańcuch. Fioletowe strefy mają wyzwania na medale.</li>
+                        <li><b>Szemrane zlecenia</b> płacą kilka razy więcej, ale mogą ściągnąć policję. Zgub radiowozy, schowaj się w swoim garażu albo przemaluj auto, gdy nikt nie widzi. Gdy staniesz obok radiowozu, zapłacisz mandat.</li>
+                        <li><b>Garaże</b> dają miejsca na auta (3 + 2 za każdy), kryjówkę, darmowy serwis po 2 minutach postoju i start przy garażu.</li>
+                        <li><b>C</b> zmienia kamerę, <b>R</b> wraca na drogę. Postęp zapisuje się w tej przeglądarce.</li>
                     </ul>
                     <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Zacznij od nowa</button>
                 </article>

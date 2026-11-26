@@ -126,6 +126,11 @@
   --color-swatch-edge: oklch(21% 0.004 270 / 0.16);
   --color-switch-knob: oklch(99.4% 0.001 270);
   --color-coin: oklch(83% 0.15 88); --color-coin-edge: oklch(60% 0.12 75);
+  /* Autostrada: drift, policja, wyścigi, warsztat, garaże */
+  --color-drift: oklch(66% 0.24 305); --color-drift-ink: oklch(90% 0.08 305);
+  --color-police-red: oklch(63% 0.23 25); --color-police-blue: oklch(60% 0.2 262);
+  --color-race: oklch(85% 0.1 205); --color-workshop: oklch(78% 0.16 70); --color-garage: oklch(70% 0.15 245);
+  --color-medal-gold: oklch(84% 0.15 90);
 }
 
 /* Aliasy dawnych nazw: komponenty katalogu i gier czytają je na :root.
