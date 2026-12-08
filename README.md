@@ -1,6 +1,6 @@
 # rafal13381.github.io
 
-Strona-portfolio programisty full stack: CV, dwie gry przeglądarkowe oraz katalog i generator stylów interfejsu.
+Strona-portfolio programisty full stack: CV, sześć gier przeglądarkowych oraz katalog i generator stylów interfejsu.
 
 **Na żywo:** [rafal13381.github.io](https://rafal13381.github.io)
 
@@ -11,8 +11,13 @@ Czysty HTML, CSS i JavaScript — bez frameworków, bundlera i kroku budowania. 
 | Adres | Zawartość |
 |---|---|
 | `index.html` | CV: o mnie, doświadczenie, edukacja, technologie, aktualny projekt |
+| `gry.html` | Gry — podstrona z kafelkami wszystkich gier (w menu jedna zakładka „Gry” zamiast osobnych linków) |
 | `kliker.html` | Kliker — gra przeglądarkowa w JavaScript |
 | `autostrada.html` | Autostrada — otwarty świat 3D (three.js): 5 map z siecią dróg generowaną z ziarna (zakręty, ronda, mosty, droga szybkiego ruchu, serpentyna), 7 aut (w tym 2 do driftu), warsztat z tuningiem i lakiernią, wyścigi z rywalami, strefy driftu, szemrane zlecenia z pościgami policji, garaże, zapis postępu |
+| `sudoku.html` | Sudoku — plansze generowane w przeglądarce z jednym rozwiązaniem, 4 poziomy, notatki, cofanie, podpowiedzi, rekordy czasu, statystyki i zapis gry |
+| `pasjans.html` | Pasjans (Klondike) — minimalistyczna czarno-biała talia (piki i trefle wypełnione, kiery i kara obrysem), przeciąganie 1:1, dotknięcie wykonuje najlepszy ruch, dobieranie po 1 lub 3, cofanie, podpowiedź, dokończenie, statystyki i zapis |
+| `waz.html` | Wąż — płynny ruch z interpolacją między krokami, trzy prędkości, tryb przechodzenia przez ściany, sterowanie klawiaturą, gestem i przyciskami, statystyki |
+| `memory.html` | Memory — czarno-białe karty z 18 figurami (wypełnione i obrysowane), 4 rozmiary planszy, czas, ruchy, rekordy |
 | `style.html` | Style — trzy widoki przełączane adresem: `#katalog`, `#generator`, `#wizytowki` |
 | `prywatnosc.html` | Polityka prywatności i ustawienia zgody |
 | `style/podglad.html` | Pełny podgląd jednego stylu (`?s=<id>` lub `?g=<kod z generatora>`) |
@@ -22,7 +27,7 @@ Czysty HTML, CSS i JavaScript — bez frameworków, bundlera i kroku budowania. 
 ## Struktura
 
 ```
-├── index.html, kliker.html, autostrada.html, style.html, prywatnosc.html
+├── index.html, gry.html, kliker.html, autostrada.html, sudoku.html, pasjans.html, waz.html, memory.html, style.html, prywatnosc.html
 ├── css/
 │   ├── tokens.css             # tokeny wyglądu w duchu Apple: kolory (jasny, ciemny, pas nocny), kroje, skala, promienie
 │   ├── base.css               # reguły bazowe (focus, overflow, ograniczony ruch); omijają podglądy .pk i .wz
@@ -39,6 +44,10 @@ Czysty HTML, CSS i JavaScript — bez frameworków, bundlera i kroku budowania. 
 │   ├── galeria.js             # galeria zrzutów na CV: przeciąganie 1:1, rzut pędu, sprężyna, opór na krańcach
 │   ├── script.js              # zegar na stronie głównej
 │   ├── script2.js             # logika gry Kliker
+│   ├── sudoku.js              # Sudoku: generator i solver na maskach bitowych, plansza, notatki, statystyki, zapis
+│   ├── waz.js                 # Wąż: pętla z interpolacją, kolejka skrętów, canvas w kolorach motywu, statystyki
+│   ├── memory.js              # Memory: figury SVG, plansze, odwracanie kart, statystyki
+│   ├── pasjans.js             # Pasjans: reguły Klondike, układ stołu, przeciąganie, podpowiedź, statystyki, zapis
 │   ├── autostrada/            # gra Autostrada: zwykłe skrypty we wspólnym zasięgu, wczytywane w tej kolejności:
 │   │   ├── rdzen.js           #   dane aut, map i części, zapis v3 z migracją, animacje (Anim), renderer
 │   │   ├── drogi.js           #   graf dróg z ziarna, pasy i łączniki, zapytania przestrzenne, geometria jezdni
@@ -116,4 +125,4 @@ localStorage.setItem("autostrada-postep", localStorage.getItem("autostrada-poste
 
 W konsoli przeglądarki (F12 → Konsola) wpisz `cheat.pomoc()`, żeby zobaczyć listę: `cheat.kasa(n)`, `cheat.auto(id)`, `cheat.wszystko()`, `cheat.tuning()`, `cheat.naprawa()`, `cheat.niesmiertelnosc()`, `cheat.paliwo()`, `cheat.duch()`, `cheat.gwiazdki(n)`, `cheat.turbo(x)`, `cheat.teleport("stacja" | "warsztat" | "garaz")`. Przełączniki działają do przeładowania strony, a monety, auta i tuning trafiają do zapisu.
 
-Strona nie używa ciasteczek, analityki ani reklam. W `localStorage` zapisuje tylko ustawienia (motyw, zgodę, wybór w generatorze) i postęp w grze Autostrada. Kroje pisma są hostowane razem ze stroną (`fonts/`), więc strona nie łączy się z Google Fonts. Szczegóły w [`prywatnosc.html`](https://rafal13381.github.io/prywatnosc.html).
+Strona nie używa ciasteczek, analityki ani reklam. W `localStorage` zapisuje tylko ustawienia (motyw, zgodę, wybór w generatorze) i postęp i statystyki gier (Autostrada, Sudoku, Pasjans, Wąż, Memory). Kroje pisma są hostowane razem ze stroną (`fonts/`), więc strona nie łączy się z Google Fonts. Szczegóły w [`prywatnosc.html`](https://rafal13381.github.io/prywatnosc.html).

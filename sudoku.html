@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sudoku w przeglądarce: cztery poziomy trudności, notatki ołówkiem, cofanie, podpowiedzi, rekordy czasu i zapis gry.">
+    <title>Sudoku · rafal13381</title>
+    <script src="js/consent.js?v=20261011f"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261202e">
+    <script src="js/theme.js?v=20261103c"></script>
+    <script src="js/sudoku.js?v=20261202b" defer></script>
+</head>
+<body>
+    <header class="site-nav">
+        <div class="wrap site-nav-inner">
+            <a class="brand" href="index.html">rafal13381</a>
+            <nav class="tabs" aria-label="Główna">
+                <a class="tab" href="index.html">Start</a>
+                <a class="tab" href="gry.html" aria-current="page">Gry</a>
+                <a class="tab" href="style.html">Style</a>
+            </nav>
+            <a class="btn btn-sm nav-contact" href="https://github.com/rafal13381">GitHub</a>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Motyw"></button>
+        </div>
+    </header>
+
+    <main class="wrap game">
+        <section class="grid">
+            <article class="panel span-8 sdk-panel">
+                <div class="sdk-bar">
+                    <span class="stat">Poziom <b id="sdkLevelName">Średni</b></span>
+                    <span class="stat">Czas <b id="sdkTime">0:00</b></span>
+                    <span class="stat">Błędy <b id="sdkMistakes">0</b></span>
+                </div>
+                <div class="sdk-board" id="sdkBoard" role="grid" aria-label="Plansza Sudoku 9 na 9. Strzałki przesuwają, cyfry wpisują, N włącza notatki."></div>
+                <div class="sdk-win" id="sdkWin" hidden>
+                    <p class="sdk-win-title">Rozwiązane.</p>
+                    <p class="label" id="sdkWinText"></p>
+                    <button class="btn btn-primary" id="sdkAgain" type="button">Nowa plansza</button>
+                </div>
+                <div class="sdk-tools">
+                    <button class="sdk-tool" id="sdkUndo" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                        <span>Cofnij</span>
+                    </button>
+                    <button class="sdk-tool" id="sdkErase" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20H8l-4-4a2 2 0 0 1 0-2.8L13.2 4a2 2 0 0 1 2.8 0L20 8a2 2 0 0 1 0 2.8L11 20"/><path d="m7 10 7 7"/></svg>
+                        <span>Wymaż</span>
+                    </button>
+                    <button class="sdk-tool" id="sdkNotes" type="button" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                        <span>Notatki</span>
+                    </button>
+                    <button class="sdk-tool" id="sdkHint" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>
+                        <span>Podpowiedź</span>
+                    </button>
+                </div>
+                <div class="sdk-pad" id="sdkPad" aria-label="Cyfry"></div>
+            </article>
+
+            <aside class="span-4 drive-side">
+                <article class="panel">
+                    <div class="card-head">
+                        <h2>Nowa gra</h2>
+                    </div>
+                    <div class="seg seg-fill sdk-levels" role="group" aria-label="Poziom trudności">
+                        <button class="seg-btn" type="button" data-level="latwy" aria-pressed="false">Łatwy</button>
+                        <button class="seg-btn" type="button" data-level="sredni" aria-pressed="true">Średni</button>
+                        <button class="seg-btn" type="button" data-level="trudny" aria-pressed="false">Trudny</button>
+                        <button class="seg-btn" type="button" data-level="ekspert" aria-pressed="false">Ekspert</button>
+                    </div>
+                    <p class="row-sub wrap-text sdk-note">Każda plansza ma dokładnie jedno rozwiązanie. Rekord na tym poziomie: <b id="sdkBest">—</b></p>
+                    <label class="sdk-switch">
+                        <input type="checkbox" id="sdkShowErrors" checked>
+                        <span>Pokazuj błędy od razu</span>
+                    </label>
+                </article>
+
+                <article class="panel">
+                    <div class="card-head">
+                        <h2>Statystyki</h2>
+                        <button class="btn btn-sm btn-ghost" id="sdkStatReset" type="button">Wyzeruj</button>
+                    </div>
+                    <dl class="stat-tiles">
+                        <div class="stat-tile"><dt>Wygrane</dt><dd><b id="sdkStatWon">0</b><span id="sdkStatWonOf">z 0 rozpoczętych</span></dd></div>
+                        <div class="stat-tile"><dt>Skuteczność</dt><dd><b id="sdkStatRate">—</b></dd></div>
+                        <div class="stat-tile"><dt>Seria wygranych</dt><dd><b id="sdkStatStreak">0</b><span id="sdkStatStreakBest">najdłuższa 0</span></dd></div>
+                        <div class="stat-tile"><dt>Bez błędów</dt><dd><b id="sdkStatPerfect">0</b><span>i bez podpowiedzi</span></dd></div>
+                    </dl>
+                    <div class="table-scroll">
+                        <table class="stats-table">
+                            <thead><tr><th scope="col">Poziom</th><th scope="col">Gry</th><th scope="col">Wygr.</th><th scope="col">Rekord</th><th scope="col">Średnio</th></tr></thead>
+                            <tbody id="sdkStatRows"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="card-head">
+                        <h2>Jak grać</h2>
+                    </div>
+                    <p class="row-sub wrap-text">Wpisz cyfry 1–9 tak, żeby każda wystąpiła raz w każdym wierszu, kolumnie i kwadracie 3×3. Podpowiedź dodaje 30 s i wyłącza rekord.</p>
+                    <ul class="sdk-keys">
+                        <li><kbd>1</kbd>–<kbd>9</kbd> wpisz</li>
+                        <li><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> ruch</li>
+                        <li><kbd>N</kbd> notatki</li>
+                        <li><kbd>⌫</kbd> wymaż</li>
+                        <li><kbd>Z</kbd> cofnij</li>
+                        <li><kbd>H</kbd> podpowiedź</li>
+                    </ul>
+                </article>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-mast">
+                    <a class="brand" href="index.html">rafal13381</a>
+                    <p>Programista full stack, Białystok.</p>
+                </div>
+                <nav aria-label="Strony">
+                    <h2>Strony</h2>
+                    <ul>
+                        <li><a href="index.html">Start</a></li>
+                        <li><a href="gry.html">Gry</a></li>
+                        <li><a href="style.html">Style</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Profile</h2>
+                    <ul>
+                        <li><a href="https://github.com/rafal13381">GitHub</a></li>
+                        <li><a href="https://github.com/rafal13381/rafal13381.github.io">Kod tej strony</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Prywatność</h2>
+                    <ul>
+                        <li><a href="prywatnosc.html">Prywatność i cookies</a></li>
+                        <li><button class="footer-btn" type="button" data-consent-open>Ustawienia prywatności</button></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 rafal13381. Programista full stack.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pasjans (Klondike) w przeglądarce: minimalistyczna czarno-biała talia, przeciąganie kart, dobieranie po 1 lub 3, cofanie, podpowiedzi i statystyki.">
+    <title>Pasjans · rafal13381</title>
+    <script src="js/consent.js?v=20261011f"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261202e">
+    <script src="js/theme.js?v=20261103c"></script>
+    <script src="js/pasjans.js?v=20261202a" defer></script>
+</head>
+<body>
+    <header class="site-nav">
+        <div class="wrap site-nav-inner">
+            <a class="brand" href="index.html">rafal13381</a>
+            <nav class="tabs" aria-label="Główna">
+                <a class="tab" href="index.html">Start</a>
+                <a class="tab" href="gry.html" aria-current="page">Gry</a>
+                <a class="tab" href="style.html">Style</a>
+            </nav>
+            <a class="btn btn-sm nav-contact" href="https://github.com/rafal13381">GitHub</a>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Motyw"></button>
+        </div>
+    </header>
+
+    <main class="wrap game">
+        <section class="grid">
+            <article class="panel span-12 pjs-panel">
+                <div class="pjs-bar">
+                    <div class="pjs-bar-stats">
+                        <span class="stat">Czas <b id="pjsTime">0:00</b></span>
+                        <span class="stat">Ruchy <b id="pjsMoves">0</b></span>
+                    </div>
+                    <div class="pjs-bar-actions">
+                        <div class="seg" role="group" aria-label="Dobieranie z talii">
+                            <button class="seg-btn" type="button" data-draw="1" aria-pressed="true">Po 1</button>
+                            <button class="seg-btn" type="button" data-draw="3" aria-pressed="false">Po 3</button>
+                        </div>
+                        <button class="btn btn-sm btn-primary" id="pjsFinish" type="button" hidden>Dokończ</button>
+                        <button class="btn btn-sm" id="pjsUndo" type="button">Cofnij</button>
+                        <button class="btn btn-sm" id="pjsHint" type="button">Podpowiedź</button>
+                        <button class="btn btn-sm" id="pjsNew" type="button">Nowe rozdanie</button>
+                    </div>
+                </div>
+                <div class="pjs-table">
+                    <div class="pjs-board" id="pjsBoard" aria-label="Stół: talia, stos odkrytych, cztery fundamenty i siedem kolumn"></div>
+                    <div class="pjs-win" id="pjsWin" hidden>
+                        <p class="sdk-win-title">Wygrana.</p>
+                        <p class="label" id="pjsWinText"></p>
+                        <button class="btn btn-primary" id="pjsAgain" type="button">Nowe rozdanie</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel span-6">
+                <div class="card-head">
+                    <h2>Statystyki</h2>
+                    <button class="btn btn-sm btn-ghost" id="pjsStatReset" type="button">Wyzeruj</button>
+                </div>
+                <dl class="stat-tiles">
+                    <div class="stat-tile"><dt>Wygrane</dt><dd><b id="pjsStatWon">0</b><span id="pjsStatWonOf">z 0 rozpoczętych</span></dd></div>
+                    <div class="stat-tile"><dt>Skuteczność</dt><dd><b id="pjsStatRate">—</b></dd></div>
+                    <div class="stat-tile"><dt>Seria wygranych</dt><dd><b id="pjsStatStreak">0</b><span id="pjsStatStreakBest">najdłuższa 0</span></dd></div>
+                    <div class="stat-tile"><dt>Rekord czasu</dt><dd><b id="pjsStatBest">—</b><span id="pjsStatBestNote">dobieranie po 1</span></dd></div>
+                </dl>
+                <div class="table-scroll">
+                    <table class="stats-table">
+                        <thead><tr><th scope="col">Dobieranie</th><th scope="col">Gry</th><th scope="col">Wygr.</th><th scope="col">Rekord</th><th scope="col">Średnio</th><th scope="col">Min. ruchów</th></tr></thead>
+                        <tbody id="pjsStatRows"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel span-6">
+                <div class="card-head">
+                    <h2>Jak grać</h2>
+                </div>
+                <p class="row-sub wrap-text">Ułóż wszystkie karty na czterech fundamentach, od asa do króla w jednym kolorze. W kolumnach kładź karty malejąco, na przemian czarne i czerwone. Na pustą kolumnę wolno położyć tylko króla.</p>
+                <p class="row-sub wrap-text pjs-legend">Talia jest czarno-biała: piki i trefle są <b>wypełnione</b>, kiery i kara mają <b>obrys</b>.</p>
+                <p class="row-sub wrap-text pjs-legend">Przeciągnij kartę albo ją dotknij, a sama pójdzie w najlepsze miejsce.</p>
+                <ul class="sdk-keys">
+                    <li><kbd>D</kbd> dobierz</li>
+                    <li><kbd>Z</kbd> cofnij</li>
+                    <li><kbd>H</kbd> podpowiedź</li>
+                    <li><kbd>Tab</kbd> + <kbd>Enter</kbd> ruch kartą</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-mast">
+                    <a class="brand" href="index.html">rafal13381</a>
+                    <p>Programista full stack, Białystok.</p>
+                </div>
+                <nav aria-label="Strony">
+                    <h2>Strony</h2>
+                    <ul>
+                        <li><a href="index.html">Start</a></li>
+                        <li><a href="gry.html">Gry</a></li>
+                        <li><a href="style.html">Style</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Profile</h2>
+                    <ul>
+                        <li><a href="https://github.com/rafal13381">GitHub</a></li>
+                        <li><a href="https://github.com/rafal13381/rafal13381.github.io">Kod tej strony</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Prywatność</h2>
+                    <ul>
+                        <li><a href="prywatnosc.html">Prywatność i cookies</a></li>
+                        <li><button class="footer-btn" type="button" data-consent-open>Ustawienia prywatności</button></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 rafal13381. Programista full stack.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

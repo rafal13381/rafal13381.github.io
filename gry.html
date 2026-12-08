@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gry · rafal13381</title>
+    <meta name="description" content="Gry przeglądarkowe w czystym JavaScript: Autostrada (3D, three.js), Sudoku, Pasjans i Kliker.">
+    <script src="js/consent.js?v=20261011f"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261202e">
+    <script src="js/theme.js?v=20261103c"></script>
+    <script src="js/script.js?v=20261011f" defer></script>
+</head>
+<body>
+    <header class="site-nav">
+        <div class="wrap site-nav-inner">
+            <a class="brand" href="index.html">rafal13381</a>
+            <nav class="tabs" aria-label="Główna">
+                <a class="tab" href="index.html">Start</a>
+                <a class="tab" href="gry.html" aria-current="page">Gry</a>
+                <a class="tab" href="style.html">Style</a>
+            </nav>
+            <a class="btn btn-sm nav-contact" href="https://github.com/rafal13381">GitHub</a>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Motyw"></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="band premiere gry-head">
+            <div class="wrap">
+                <h1 id="gry-title">Gry.</h1>
+                <p class="premiere-lead">Sześć gier w przeglądarce, w czystym JavaScript. Bez instalacji, postęp zapisuje się na Twoim urządzeniu.</p>
+            </div>
+        </section>
+
+        <section class="band band-light" aria-labelledby="gry-title">
+            <div class="wrap tiles">
+                <article class="tile">
+                    <h2><a href="autostrada.html">Autostrada.</a></h2>
+                    <p>Otwarty świat 3D (three.js): pięć map, paliwo i stacje, monety, zlecenia kurierskie, garaż z autami i zapis postępu.</p>
+                    <a class="tile-shot" href="autostrada.html" tabindex="-1" aria-hidden="true"><img src="img/prace/autostrada.webp" srcset="img/prace/autostrada.webp 1440w, img/prace/autostrada@2x.webp 2880w" sizes="(max-width: 860px) calc(100vw - 128px), 460px" width="1440" height="900" decoding="async" alt="" loading="lazy"></a>
+                </article>
+                <article class="tile">
+                    <h2><a href="sudoku.html">Sudoku.</a></h2>
+                    <p>Plansze generowane w przeglądarce, zawsze z jednym rozwiązaniem: cztery poziomy, notatki, cofanie, podpowiedzi, rekordy czasu i statystyki.</p>
+                    <a class="tile-shot" href="sudoku.html" tabindex="-1" aria-hidden="true"><img src="img/prace/sudoku.webp" srcset="img/prace/sudoku.webp 1440w, img/prace/sudoku@2x.webp 2880w" sizes="(max-width: 860px) calc(100vw - 128px), 460px" width="1440" height="900" decoding="async" alt="" loading="lazy"></a>
+                </article>
+                <article class="tile">
+                    <h2><a href="pasjans.html">Pasjans.</a></h2>
+                    <p>Klondike z minimalistyczną, czarno-białą talią: przeciąganie kart, dobieranie po jednej lub po trzy, podpowiedzi i statystyki.</p>
+                    <a class="tile-shot" href="pasjans.html" tabindex="-1" aria-hidden="true"><img src="img/prace/pasjans.webp" srcset="img/prace/pasjans.webp 1440w, img/prace/pasjans@2x.webp 2880w" sizes="(max-width: 860px) calc(100vw - 128px), 460px" width="1440" height="900" decoding="async" alt="" loading="lazy"></a>
+                </article>
+                <article class="tile">
+                    <h2><a href="waz.html">Wąż.</a></h2>
+                    <p>Płynny ruch na siatce, trzy prędkości, tryb przechodzenia przez ściany, sterowanie strzałkami i gestem.</p>
+                    <a class="tile-shot" href="waz.html" tabindex="-1" aria-hidden="true"><img src="img/prace/waz.webp" srcset="img/prace/waz.webp 1440w, img/prace/waz@2x.webp 2880w" sizes="(max-width: 860px) calc(100vw - 128px), 460px" width="1440" height="900" decoding="async" alt="" loading="lazy"></a>
+                </article>
+                <article class="tile">
+                    <h2><a href="memory.html">Memory.</a></h2>
+                    <p>Szukanie par na czarno-białych kartach z figurami: cztery rozmiary planszy, czas, ruchy i rekordy.</p>
+                    <a class="tile-shot" href="memory.html" tabindex="-1" aria-hidden="true"><img src="img/prace/memory.webp" srcset="img/prace/memory.webp 1440w, img/prace/memory@2x.webp 2880w" sizes="(max-width: 860px) calc(100vw - 128px), 460px" width="1440" height="900" decoding="async" alt="" loading="lazy"></a>
+                </article>
+                <article class="tile">
+                    <h2><a href="kliker.html">Kliker.</a></h2>
+                    <p>Gra przeglądarkowa w JavaScript: kliknięcia, ulepszenia i podatek.</p>
+                    <a class="tile-shot" href="kliker.html" tabindex="-1" aria-hidden="true"><img src="img/prace/kliker.webp" srcset="img/prace/kliker.webp 1440w, img/prace/kliker@2x.webp 2880w" sizes="(max-width: 860px) calc(100vw - 128px), 460px" width="1440" height="900" decoding="async" alt="" loading="lazy"></a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-mast">
+                    <a class="brand" href="index.html">rafal13381</a>
+                    <p>Programista full stack, Białystok.</p>
+                    <p class="footer-time"><span class="label">Czas lokalny</span> <span class="clock" id="czas"></span> <span class="date" id="data"></span></p>
+                </div>
+                <nav aria-label="Strony">
+                    <h2>Strony</h2>
+                    <ul>
+                        <li><a href="index.html">Start</a></li>
+                        <li><a href="gry.html">Gry</a></li>
+                        <li><a href="style.html">Style</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Profile</h2>
+                    <ul>
+                        <li><a href="https://github.com/rafal13381">GitHub</a></li>
+                        <li><a href="https://github.com/rafal13381/rafal13381.github.io">Kod tej strony</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Prywatność</h2>
+                    <ul>
+                        <li><a href="prywatnosc.html">Prywatność i cookies</a></li>
+                        <li><button class="footer-btn" type="button" data-consent-open>Ustawienia prywatności</button></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 rafal13381. Programista full stack.</p>
+        </div>
+    </footer>
+</body>
+</html>

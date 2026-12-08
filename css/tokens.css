@@ -52,6 +52,7 @@
   --color-sheet: var(--color-band);
   --color-nav: oklch(99.4% 0.001 270 / 0.72);
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --color-sdk-user: oklch(48% 0.17 258); --color-sdk-sel: oklch(88% 0.06 258); --color-sdk-same: oklch(92% 0.035 258); --color-sdk-err-bg: oklch(93% 0.04 27);
 
   /* pas nocny (premiery): ciemny w obu trybach */
   --color-night: oklch(13% 0.002 270);
@@ -75,6 +76,7 @@
   --color-accent-2: oklch(86% 0.003 270);
   --color-nav: oklch(17% 0.003 270 / 0.72);
   --color-error: oklch(72% 0.16 27); --color-success: oklch(74% 0.13 150);
+  --color-sdk-user: oklch(78% 0.12 258); --color-sdk-sel: oklch(38% 0.09 258); --color-sdk-same: oklch(31% 0.05 258); --color-sdk-err-bg: oklch(32% 0.07 27);
   --color-night: oklch(10% 0.002 270);
   --color-night-2: oklch(17% 0.003 270);
 }
@@ -93,6 +95,7 @@
     --color-accent-2: oklch(86% 0.003 270);
     --color-nav: oklch(17% 0.003 270 / 0.72);
     --color-error: oklch(72% 0.16 27); --color-success: oklch(74% 0.13 150);
+    --color-sdk-user: oklch(78% 0.12 258); --color-sdk-sel: oklch(38% 0.09 258); --color-sdk-same: oklch(31% 0.05 258); --color-sdk-err-bg: oklch(32% 0.07 27);
     --color-night: oklch(10% 0.002 270);
     --color-night-2: oklch(17% 0.003 270);
   }
@@ -131,6 +134,8 @@
   --color-police-red: oklch(63% 0.23 25); --color-police-blue: oklch(60% 0.2 262);
   --color-race: oklch(85% 0.1 205); --color-workshop: oklch(78% 0.16 70); --color-garage: oklch(70% 0.15 245);
   --color-medal-gold: oklch(84% 0.15 90);
+  /* Pasjans: talia czarno-biała w obu motywach */
+  --color-card-face: oklch(99.5% 0 0); --color-card-ink: oklch(14% 0 0); --color-card-back: oklch(14% 0 0);
 }
 
 /* Aliasy dawnych nazw: komponenty katalogu i gier czytają je na :root.

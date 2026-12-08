@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Memory w przeglądarce: czarno-białe karty z figurami, cztery rozmiary planszy, czas, ruchy, rekordy i statystyki.">
+    <title>Memory · rafal13381</title>
+    <script src="js/consent.js?v=20261011f"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261202e">
+    <script src="js/theme.js?v=20261103c"></script>
+    <script src="js/memory.js?v=20261202a" defer></script>
+</head>
+<body>
+    <header class="site-nav">
+        <div class="wrap site-nav-inner">
+            <a class="brand" href="index.html">rafal13381</a>
+            <nav class="tabs" aria-label="Główna">
+                <a class="tab" href="index.html">Start</a>
+                <a class="tab" href="gry.html" aria-current="page">Gry</a>
+                <a class="tab" href="style.html">Style</a>
+            </nav>
+            <a class="btn btn-sm nav-contact" href="https://github.com/rafal13381">GitHub</a>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Motyw"></button>
+        </div>
+    </header>
+
+    <main class="wrap game">
+        <section class="grid">
+            <article class="panel span-8 sdk-panel">
+                <div class="sdk-bar">
+                    <span class="stat">Czas <b id="memTime">0:00</b></span>
+                    <span class="stat">Ruchy <b id="memMoves">0</b></span>
+                    <span class="stat">Pary <b id="memPairs">0/8</b></span>
+                </div>
+                <div class="mem-grid" id="memGrid" role="group" aria-label="Karty do odkrycia"></div>
+                <div class="sdk-win" id="memWin" hidden>
+                    <p class="sdk-win-title">Wszystkie pary.</p>
+                    <p class="label" id="memWinText"></p>
+                    <button class="btn btn-primary" id="memAgain" type="button">Zagraj jeszcze raz</button>
+                </div>
+            </article>
+
+            <aside class="span-4 drive-side">
+                <article class="panel">
+                    <div class="card-head">
+                        <h2>Nowa gra</h2>
+                        <button class="btn btn-sm btn-ghost" id="memNew" type="button">Potasuj</button>
+                    </div>
+                    <div class="seg seg-fill sdk-levels" role="group" aria-label="Rozmiar planszy">
+                        <button class="seg-btn" type="button" data-level="latwy" aria-pressed="false">Łatwy · 12</button>
+                        <button class="seg-btn" type="button" data-level="sredni" aria-pressed="true">Średni · 16</button>
+                        <button class="seg-btn" type="button" data-level="trudny" aria-pressed="false">Trudny · 20</button>
+                        <button class="seg-btn" type="button" data-level="ekspert" aria-pressed="false">Ekspert · 36</button>
+                    </div>
+                    <p class="row-sub wrap-text sdk-note">Uwaga: figura wypełniona i ta sama figura z obrysem to dwie różne karty.</p>
+                </article>
+
+                <article class="panel">
+                    <div class="card-head">
+                        <h2>Statystyki</h2>
+                        <button class="btn btn-sm btn-ghost" id="memStatReset" type="button">Wyzeruj</button>
+                    </div>
+                    <dl class="stat-tiles">
+                        <div class="stat-tile"><dt>Wygrane</dt><dd><b id="memStatWon">0</b><span id="memStatWonOf">z 0 rozpoczętych</span></dd></div>
+                        <div class="stat-tile"><dt>Rekord czasu</dt><dd><b id="memStatBest">—</b><span id="memStatBestNote">poziom średni</span></dd></div>
+                        <div class="stat-tile"><dt>Najmniej ruchów</dt><dd><b id="memStatMoves">—</b><span id="memStatMovesNote">minimum to 8</span></dd></div>
+                    </dl>
+                    <div class="table-scroll">
+                        <table class="stats-table">
+                            <thead><tr><th scope="col">Poziom</th><th scope="col">Gry</th><th scope="col">Wygr.</th><th scope="col">Rekord</th><th scope="col">Ruchy</th></tr></thead>
+                            <tbody id="memStatRows"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="card-head"><h2>Jak grać</h2></div>
+                    <p class="row-sub wrap-text">Odkrywaj po dwie karty i szukaj par. Para zostaje odkryta, inne karty się zakrywają. Wygrywasz, gdy znajdziesz wszystkie pary w jak najmniejszej liczbie ruchów.</p>
+                    <ul class="sdk-keys">
+                        <li><kbd>Tab</kbd> lub <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> wybór</li>
+                        <li><kbd>Enter</kbd> odkryj</li>
+                    </ul>
+                </article>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-mast">
+                    <a class="brand" href="index.html">rafal13381</a>
+                    <p>Programista full stack, Białystok.</p>
+                </div>
+                <nav aria-label="Strony">
+                    <h2>Strony</h2>
+                    <ul>
+                        <li><a href="index.html">Start</a></li>
+                        <li><a href="gry.html">Gry</a></li>
+                        <li><a href="style.html">Style</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Profile</h2>
+                    <ul>
+                        <li><a href="https://github.com/rafal13381">GitHub</a></li>
+                        <li><a href="https://github.com/rafal13381/rafal13381.github.io">Kod tej strony</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Prywatność</h2>
+                    <ul>
+                        <li><a href="prywatnosc.html">Prywatność i cookies</a></li>
+                        <li><button class="footer-btn" type="button" data-consent-open>Ustawienia prywatności</button></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 rafal13381. Programista full stack.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wąż w przeglądarce: płynny ruch, trzy prędkości, tryb przechodzenia przez ściany, sterowanie klawiaturą i gestem, rekordy i statystyki.">
+    <title>Wąż · rafal13381</title>
+    <script src="js/consent.js?v=20261011f"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261202e">
+    <script src="js/theme.js?v=20261103c"></script>
+    <script src="js/waz.js?v=20261202a" defer></script>
+</head>
+<body>
+    <header class="site-nav">
+        <div class="wrap site-nav-inner">
+            <a class="brand" href="index.html">rafal13381</a>
+            <nav class="tabs" aria-label="Główna">
+                <a class="tab" href="index.html">Start</a>
+                <a class="tab" href="gry.html" aria-current="page">Gry</a>
+                <a class="tab" href="style.html">Style</a>
+            </nav>
+            <a class="btn btn-sm nav-contact" href="https://github.com/rafal13381">GitHub</a>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Motyw"></button>
+        </div>
+    </header>
+
+    <main class="wrap game">
+        <section class="grid">
+            <article class="panel span-8 sdk-panel">
+                <div class="sdk-bar">
+                    <span class="stat">Wynik <b id="wazScore">0</b></span>
+                    <span class="stat">Rekord <b id="wazBest">0</b></span>
+                    <button class="btn btn-sm" id="wazPause" type="button" disabled>Pauza</button>
+                    <button class="btn btn-sm" id="wazNew" type="button">Od nowa</button>
+                </div>
+                <div class="waz-wrap" id="wazWrap">
+                    <canvas id="wazCanvas" role="img" aria-label="Plansza gry Wąż, 20 na 20 pól"></canvas>
+                    <div class="waz-overlay" id="wazOverlay">
+                        <div class="waz-card">
+                            <p class="sdk-win-title" id="wazOvTitle">Wąż</p>
+                            <p class="label" id="wazOvText">Naciśnij strzałkę, przeciągnij palcem po planszy albo kliknij Start.</p>
+                            <button class="btn btn-primary" id="wazOvBtn" type="button">Start</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="waz-pad" aria-label="Sterowanie">
+                    <button class="waz-key" type="button" data-dir="0,-1" aria-label="W górę" style="grid-area: up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+                    <button class="waz-key" type="button" data-dir="-1,0" aria-label="W lewo" style="grid-area: left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                    <button class="waz-key" type="button" data-dir="1,0" aria-label="W prawo" style="grid-area: right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+                    <button class="waz-key" type="button" data-dir="0,1" aria-label="W dół" style="grid-area: down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                </div>
+            </article>
+
+            <aside class="span-4 drive-side">
+                <article class="panel">
+                    <div class="card-head"><h2>Ustawienia</h2></div>
+                    <div class="seg seg-fill waz-speeds" role="group" aria-label="Prędkość">
+                        <button class="seg-btn" type="button" data-speed="wolno" aria-pressed="false">Wolno</button>
+                        <button class="seg-btn" type="button" data-speed="normalnie" aria-pressed="true">Normalnie</button>
+                        <button class="seg-btn" type="button" data-speed="szybko" aria-pressed="false">Szybko</button>
+                    </div>
+                    <label class="sdk-switch">
+                        <input type="checkbox" id="wazWalls">
+                        <span>Przechodzenie przez ściany</span>
+                    </label>
+                    <p class="row-sub wrap-text">Wąż przyspiesza z każdym zjedzonym punktem.</p>
+                </article>
+
+                <article class="panel">
+                    <div class="card-head">
+                        <h2>Statystyki</h2>
+                        <button class="btn btn-sm btn-ghost" id="wazStatReset" type="button">Wyzeruj</button>
+                    </div>
+                    <dl class="stat-tiles">
+                        <div class="stat-tile"><dt>Rekord</dt><dd><b id="wazStatBest">0</b><span id="wazStatBestNote">normalnie, ze ścianami</span></dd></div>
+                        <div class="stat-tile"><dt>Rozegrane</dt><dd><b id="wazStatGames">0</b><span>wszystkie tryby</span></dd></div>
+                        <div class="stat-tile"><dt>Zjedzone</dt><dd><b id="wazStatEaten">0</b><span>łącznie</span></dd></div>
+                    </dl>
+                    <div class="table-scroll">
+                        <table class="stats-table">
+                            <caption class="label stats-caption">Tryb <span id="wazStatMode">ze ścianami</span></caption>
+                            <thead><tr><th scope="col">Prędkość</th><th scope="col">Gry</th><th scope="col">Rekord</th><th scope="col">Średnio</th></tr></thead>
+                            <tbody id="wazStatRows"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="card-head"><h2>Jak grać</h2></div>
+                    <p class="row-sub wrap-text">Zbieraj kropki, wąż rośnie. Nie wjeżdżaj w siebie ani w ścianę. Na telefonie przeciągnij palcem po planszy albo użyj strzałek pod nią.</p>
+                    <ul class="sdk-keys">
+                        <li><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> lub <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> skręt</li>
+                        <li><kbd>Spacja</kbd> pauza i start</li>
+                    </ul>
+                </article>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-mast">
+                    <a class="brand" href="index.html">rafal13381</a>
+                    <p>Programista full stack, Białystok.</p>
+                </div>
+                <nav aria-label="Strony">
+                    <h2>Strony</h2>
+                    <ul>
+                        <li><a href="index.html">Start</a></li>
+                        <li><a href="gry.html">Gry</a></li>
+                        <li><a href="style.html">Style</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Profile</h2>
+                    <ul>
+                        <li><a href="https://github.com/rafal13381">GitHub</a></li>
+                        <li><a href="https://github.com/rafal13381/rafal13381.github.io">Kod tej strony</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Prywatność</h2>
+                    <ul>
+                        <li><a href="prywatnosc.html">Prywatność i cookies</a></li>
+                        <li><button class="footer-btn" type="button" data-consent-open>Ustawienia prywatności</button></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-copy">© 2026 rafal13381. Programista full stack.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
